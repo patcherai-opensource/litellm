@@ -18,17 +18,13 @@ Don't assume that the existing code is correct or the right way of doing things 
 
 In descending order of importance
 
-When adding new features, add meaningful tests. Don't add tests that don't check anything substantial and is there just to make the code coverage pass. Yes, code coverage is important, but I'd rather have no signal whether the code is working than tests that don't fail when code is broken. The goal is to have tests that would fail before the feature was added/if the code was mutated in a way that breaks the feature and succeed only when the feature is fully working. I should run mutation testing and see > 90% kill rate
+Test observable behavior. For a feature, show that the test fails without it. For a bug, reproduce the failure before the fix and verify it passes afterward. Prefer one focused regression over extra coverage. Aim to catch more than 90% of mutations.
 
-Same thing for bug fixes. The tests should make it so that this specific bug can never happen again without failing tests (i.e., regression)
+Assert what LiteLLM guarantees. Avoid hardcoding vendor prices, upstream fields or defaults, or today's date, including assumptions about missing values. If an external fact is essential, cite its source and date beside the assertion.
 
-Never test structure or implementation details of code, only function of it. A test should catch a change that breaks behavior by accident. If the only way it can fail is someone deliberately undoing the change, don't write it
+Write test names, descriptions, comments, and messages in English. Other languages belong only in test data.
 
-A test must only fail when litellm code changes. Never pin facts we don't own (a vendor's price, a third party's field, an upstream default, today's date) as literals or as "X must be absent". Assert the invariant our code guarantees instead, e.g. two rows agree, a value is within range, a field is derived from another. If an outside fact is truly load-bearing, cite its source and date next to the assertion so a reader can tell stale from broken
-
-Write every test in English, in any language or framework. That covers `describe` and `it` titles, test function names, docstrings, assertion and error messages, and comments, even when the code under test handles another language. Other languages belong only in test data, like the translated strings a locale test asserts or the non-ASCII input a tokenizer test sends
-
-`tests/unit/` mirrors `litellm/` in a parallel path (see `tests/unit/AGENTS.md`). Name tests `test_<filename>.py`, but always match the existing test file in the directory you touch — many provider dirs use longer descriptive names (e.g. `test_anthropic_chat_transformation.py`) to avoid ambiguity across sibling folders. For bug fixes, extend the existing mapped test file rather than creating a new one. Only create a new test file for a new feature (provider, endpoint, or transformation module) that has no mapped test yet, following that directory's naming convention (or `test_<filename>.py` if you're the first test there). One focused regression test beats many shallow ones
+Mirror `litellm/` under `tests/unit/` and follow `tests/unit/AGENTS.md`. Extend the existing test file for bug fixes. Create a file only for a new feature without one. Follow local naming conventions or use `test_<filename>.py` in a new directory.
 
 End-to-end tests belong in `tests/e2e/`. A rule about one directory's files, like its harness or which CI runs it, goes in that directory's `AGENTS.md`, never only in a README or here. Read a directory's `AGENTS.md` before editing files in it
 

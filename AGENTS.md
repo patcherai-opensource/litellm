@@ -12,13 +12,7 @@ For a new PR, check the current default branch with `python3 litellm/scripts/def
 
 ## Tests
 
-Test observable behavior. Show that a feature test fails without the feature and a regression test reproduces the original bug. Verify both pass with the change. Prefer focused tests over extra coverage. Aim to kill more than 90% of mutations.
-
-Assert invariants LiteLLM controls. Avoid pinning prices, external fields, upstream defaults, today's date, or the absence of an external value. If an external fact is essential, cite its source and date beside the assertion.
-
-Write test names, descriptions, docstrings, messages, and comments in English. Other languages belong only in test data. Inject dependencies instead of monkeypatching class attributes.
-
-Mirror `litellm/` under `tests/unit/` and follow `tests/unit/AGENTS.md`. Extend the existing mapped file for fixes. Create a file only for a new feature without one. Match local names or use `test_<filename>.py` in a new directory. Put end-to-end tests in `tests/e2e/`.
+Mirror `litellm/` under `tests/unit/`. Extend existing tests. Follow [unit test guidance](tests/unit/AGENTS.md).
 
 ## Code
 
